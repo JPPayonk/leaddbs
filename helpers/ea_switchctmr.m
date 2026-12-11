@@ -74,7 +74,7 @@ if  ~strcmp(handles.prod, 'anatomy')
             if ismember(ea_getspace,{'Waxholm_Space_Atlas_SD_Rat_Brain','MNI_Macaque'})
                 set(handles.reconmethod, 'Value', find(ismember(handles.reconmethod.String, 'Manual')));
             else
-                if exist('uiprefs', 'var')
+                if exist('uiprefs', 'var') && isfield(uiprefs, 'reconmethod')
                     % Find the index of the matching method (case-insensitive)
                     idx = find(strcmpi(handles.reconmethod.String, uiprefs.reconmethod), 1);
                     if ~isempty(idx)
@@ -107,7 +107,7 @@ if  ~strcmp(handles.prod, 'anatomy')
             if ismember(ea_getspace,{'Waxholm_Space_Atlas_SD_Rat_Brain','MNI_Macaque'})
                 set(handles.reconmethod, 'Value', find(ismember(handles.reconmethod.String, 'Manual')));
             elseif handles.SEEGCheckBox.Value
-                if exist('uiprefs', 'var')
+                if exist('uiprefs', 'var') && isfield(uiprefs, 'reconmethod')
                     % Find the index of the matching method (case-insensitive)
                     idx = find(strcmpi(handles.reconmethod.String, uiprefs.reconmethod), 1);
                     if ~isempty(idx)
@@ -119,7 +119,7 @@ if  ~strcmp(handles.prod, 'anatomy')
                     set(handles.reconmethod, 'Value', find(ismember(handles.reconmethod.String, 'LeGUI (Davis 2021)'))); % set to LeGUI algorithm.
                 end
             else
-                if exist('uiprefs', 'var')
+                if exist('uiprefs', 'var') && isfield(uiprefs, 'reconmethod')
                     % Find the index of the matching method (case-insensitive)
                     idx = find(strcmpi(handles.reconmethod.String, uiprefs.reconmethod), 1);
                 
